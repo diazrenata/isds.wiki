@@ -69,4 +69,6 @@ For clumps, I propose:
 4. Combine into a mixed distribution that is a sequence of normals with means and sds for each mode.
 5. Sample species mean sizes for `S` species from the probability distribution form of 4. 
 
-Tuning these parameters ("too close", standard deviations) will involve some decision making. 
+Tuning these parameters ("too close", standard deviations) will involve some decision making. At this stage, we are only trying to come up with a sampling scheme that will be a reasonably faithful representation of "clumpy" model predictions. I think it makes sense to find parameters that generate gappy vectors according to Allen's heuristic and/or the criteria in Scheffer and Van Ness 2006 (which might have been just histograms). 
+
+Allen's heuristic was to compute the gap sizes in the focal vector and compare those gap sizes to the gap sizes from 1000 vectors drawn from the unimodal kernel smooth (see above). A gappy vector would have high variance in gap size within the vector. 
