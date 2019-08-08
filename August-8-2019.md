@@ -1,0 +1,28 @@
+(This is more of a blogging-this-project wiki than an information source.)
+
+# Individual size distributions (generally)
+
+Are a way of projecting community data to get information about energy use, diversity, structure, ideally structuring processes. 
+
+There are many projections that are often conflated; for the purposes of this project I am dealing with individual size distributions, sometimes broken down by species for secondary analysis, and to a lesser extent species-level mean body size distributions, both at the community scale. 
+
+In the aquatic realm, the ISD (size spectrum) has a rich literature. Taken across an entire system, the size spectrum contains information about trophic level/functional groups. 
+
+We know comparatively little about ISDs in terrestrial (animal) systems. For the most part, theories that have been developed focus on the species-level body size distribution, or implicitly treat the two distributions as interchangeable. These theories have not been tested very much and especially not with large empirical datasets.
+
+# The goals of this project
+
+My objectives here are layered. 
+
+First, I want to provide the (first) systematic documentation of ISDs (and also energy use, BSDs) for terrestrial small mammals across multiple habitats and biomes. The NEON data makes this possible. So, the first layer is just to produce the histograms.
+
+The obvious question is, do these ISDs conform to any kind of a consistent "pattern" in their form, modes/means, etc. The first layer to documenting consistent form is to compare ISDs to some general, established candidate models: power law or multimodal. For trees and to some extent aquatic groups, ISDs are approximately power-law. (This is also the prediction from METE, right?) Thibault et al 2011 simulated ISDs for bird communities based on the BBS, and found that they were consistently multimodal. It is easy to generate ISDs for small mammal communities and establish whether they are best-fit by power-law or multimodal distributions.
+
+Thibault et al further found that bird communities were consistent in the general number and placement of modes along the body-size axis. Once you have fit the multimodal distribution, it is similarly easy to count the number and placement of modes in the distribution. 
+
+(Code for the above analyses has more or less existed scattered around my repos for months). 
+
+A third, slightly tangential question relates to energetic equivalence. If the general slope of the size-abundance line cancels out metabolic scaling, energy use might be approximately invariant across body sizes. This is a potentially bewitching tangent to get involved in, and I am wary.
+
+
+
