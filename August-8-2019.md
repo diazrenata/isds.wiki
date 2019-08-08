@@ -50,9 +50,23 @@ There are tensions here. On the one hand, the ISD is potentially too noisy to pi
 Simulations will rely on (1) sampling schemes and (2) evaluation techniques. 
 ### Sampling schemes
 
+Generally I think it makes sense to:
+1. Generate a vector of species mean body sizes
+2. Generate standard deviations to go with those means - I usually select a scaling coefficient, so `sd = coefficient * mean`
+3. Generate a species abundance distribution using `meteR`
+4. Pair body size parameters with abundance at random
+5. Generate individual body masses for each species as `rnorm(n = species_abundance, mean = species_mean_size, sd = species_sd)` and combine to form the community. It may be better to use `truncnorm` and set the lower limit to 0. 
+6. If log-transforming, do it *after* the raw community data has been generated. 
 
+Suppose we construct our null and mechanistic models according to this template, and introduce changes at step 1.
 
+For randomness, I have been using `runif(n = n_species, min = min(real_body_sizes), max = max(real_body_sizes)`, sometimes with a buffer. Alternatively, Allen (1999) fit a unimodal kernel to the empirical BSD and used this unimodal smooth as the "random" probability distribution. 
 
-    * Random
-    * Clumped
-* Evaluation
+For clumps, I propose:
+1. Pick a number of modes (probably 2-4)
+2. Generate mode values at random and discard draws where the modes are "too close" together. 
+3. Assign standard deviations to the modes.
+4. Combine into a mixed distribution that is a sequence of normals with means and sds for each mode.
+5. Sample species mean sizes for `S` species from the probability distribution form of 4. 
+
+Tuning these parameters ("too close", standard deviations) will involve some decision making. 
