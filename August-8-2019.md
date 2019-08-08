@@ -71,6 +71,8 @@ For clumps, I propose:
 
 Tuning these parameters ("too close", standard deviations) will involve some decision making. At this stage, we are only trying to come up with a sampling scheme that will be a reasonably faithful representation of "clumpy" model predictions. I think it makes sense to find parameters that generate gappy vectors according to Allen's heuristic and/or the criteria in Scheffer and Van Ness 2006 (which, after an admittedly quick scan, I think was just presenting histograms - they weren't really trying to formally quantify *how* multimodal/gappy things were). Allen's approach was to compute the gap sizes in the focal vector and compare those gap sizes to the gap sizes from 1000 vectors drawn from the unimodal kernel smooth (see above). The details aren't clear in Allen et al (1999), but I think a gappy vector would have high variance in gap size within the vector. (! This may be a way to evaluate the "gappiness" of BSDs). 
 
+It will be informative to see how strongly we must constrain the overlap and the standard deviation to get consistently clumpy BSDs.
+
 So, step 0. or step 6. of generating clumpy BSDs is to tune parameters so the BSDs are in fact clumpy.
 
 Then reinsert into the general method, above. 
