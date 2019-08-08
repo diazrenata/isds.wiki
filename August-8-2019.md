@@ -14,6 +14,8 @@ We know comparatively little about ISDs in terrestrial (animal) systems. For the
 
 My objectives here are layered. 
 
+## Documenting empirical findings
+
 First, I want to provide the (first) systematic documentation of ISDs (and also energy use, BSDs) for terrestrial small mammals across multiple habitats and biomes. The NEON data makes this possible. So, the first layer is just to produce the histograms.
 
 The obvious question is, do these ISDs conform to any kind of a consistent "pattern" in their form, modes/means, etc. The first layer to documenting consistent form is to compare ISDs to some general, established candidate models: power law or multimodal. For trees and to some extent aquatic groups, ISDs are approximately power-law. (This is also the prediction from METE, right?) Thibault et al 2011 simulated ISDs for bird communities based on the BBS, and found that they were consistently multimodal. It is easy to generate ISDs for small mammal communities and establish whether they are best-fit by power-law or multimodal distributions.
@@ -24,5 +26,13 @@ Thibault et al further found that bird communities were consistent in the genera
 
 A third, slightly tangential question relates to energetic equivalence. If the general slope of the size-abundance line cancels out metabolic scaling, energy use might be approximately invariant across body sizes. This is a potentially bewitching tangent to get involved in, and I am wary.
 
+
+## Relation to theories/conceptual frameworks
+
+There are two major conceptual frameworks in this space: Holling's textural discontinuity and Scheffer and Van Ness's emergent neutrality. Both predict multimodal distributions with, critically, *gaps between the modes*.
+
+According to Holling's TDH, habitats are organized at hierarchical scales, with pockets of resources (and species interactions) concentrated at each scale. There should be clumps of species concentrated at body sizes well-equipped to existence around the peaks in resource availability, with few or no species in the in-between areas. Holling and his successors have based their analyses in this vein on the species mean body size distribution, although the individual size distribution seems more directly tied to the supposed driver, resource availability. 
+
+Emergent neutrality comes out of a simulation study. If species compete with each other and evolve, two strategies seem to support coexistence: being very similar or being very different (along some general "niche" axis, potentially body size). Again, species coalesce into clumps with gaps between the clumps. 
 
 
