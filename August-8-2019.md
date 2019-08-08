@@ -47,4 +47,12 @@ Scare quotes for both null and mechanistic.
 
 There are tensions here. On the one hand, the ISD is potentially too noisy to pick up on troughs between modes: if the modes are relatively close together, there will be individuals scattered between them who are outliers for their species and gaps may be elided. Perhaps, if there are appreciable numbers of individuals spanning the inter-mode trough, that doesn't really support the scenario where it isn't easy to survive in those troughs. But perhaps it's an artifact of smoothing. On the other hand, taking species means leaves you with very few data points, and it may be difficult to disentangle deviations from randomness from sampling error. 
 
+Simulations will rely on (1) sampling schemes and (2) evaluation techniques. 
+### Sampling schemes
 
+
+
+
+    * Random
+    * Clumped
+* Evaluation
