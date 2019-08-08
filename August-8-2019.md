@@ -33,6 +33,10 @@ There are two major conceptual frameworks in this space: Holling's textural disc
 
 According to Holling's TDH, habitats are organized at hierarchical scales, with pockets of resources (and species interactions) concentrated at each scale. There should be clumps of species concentrated at body sizes well-equipped to existence around the peaks in resource availability, with few or no species in the in-between areas. Holling and his successors have based their analyses in this vein on the species mean body size distribution, although the individual size distribution seems more directly tied to the supposed driver, resource availability. 
 
-Emergent neutrality comes out of a simulation study. If species compete with each other and evolve, two strategies seem to support coexistence: being very similar or being very different (along some general "niche" axis, potentially body size). Again, species coalesce into clumps with gaps between the clumps. 
+Emergent neutrality comes out of a simulation study. If species compete with each other and evolve, two strategies seem to support coexistence: being very similar or being very different (along some general "niche" axis, potentially body size). Again, species coalesce into clumps with gaps between the clumps. They use both biomass and number of species as currencies, with equivalent results. Depending on various parameters, and the number of iterations in the simulations, the modes may be extremely sharp or relatively broad and smooth.
+
+*The challenge is*, neither of these theories makes sufficiently specific predictions to garner strong evidence for or against from empirical data.
+
+*And also*, neither one accounts for the *strong possibility* that multimodality will emerge because of constraints on intraspecific size variation among determinate growers. 
 
 
