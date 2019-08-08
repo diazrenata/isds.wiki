@@ -35,8 +35,16 @@ According to Holling's TDH, habitats are organized at hierarchical scales, with 
 
 Emergent neutrality comes out of a simulation study. If species compete with each other and evolve, two strategies seem to support coexistence: being very similar or being very different (along some general "niche" axis, potentially body size). Again, species coalesce into clumps with gaps between the clumps. They use both biomass and number of species as currencies, with equivalent results. Depending on various parameters, and the number of iterations in the simulations, the modes may be extremely sharp or relatively broad and smooth.
 
-*The challenge is*, neither of these theories makes sufficiently specific predictions to garner strong evidence for or against from empirical data.
+*The challenge is*, neither of these theories makes sufficiently specific predictions to garner strong evidence for or against from empirical data. Beyond the ISD/BSD being multimodal as opposed to monotonic or unimodal. 
 
 *And also*, neither one accounts for the *strong possibility* that multimodality will emerge because of constraints on intraspecific size variation among determinate growers. 
+
+## Null versus mechanistic models
+
+Scare quotes for both null and mechanistic.
+
+*Without even looking at empirical distributions*, I would like to know whether and how finely we can distinguish between ISDs generated assuming (1) a random distribution of species along the body size axis or (2) species aggregated into disparate clumps. I think this is a question for simulations, but strategically.
+
+There are tensions here. On the one hand, the ISD is potentially too noisy to pick up on troughs between modes: if the modes are relatively close together, there will be individuals scattered between them who are outliers for their species and gaps may be elided. Perhaps, if there are appreciable numbers of individuals spanning the inter-mode trough, that doesn't really support the scenario where it isn't easy to survive in those troughs. But perhaps it's an artifact of smoothing. On the other hand, taking species means leaves you with very few data points, and it may be difficult to disentangle deviations from randomness from sampling error. 
 
 
