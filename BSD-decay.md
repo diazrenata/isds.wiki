@@ -35,7 +35,7 @@ No need to construct a latent distribution.
 #### Unimodal
 This is based on Allen et al (1999). 
 
-Make a unimodal kernel `bsdk` based on the empirical vector.
+Make a unimodal kernel `bsdk` based on the empirical vector. (I am not sure that the KDE is going to be reliably unimodal; I'm using KDE because Allen references a kernel, but there might be a better way to fit a unimodal distribution). 
 
 `bsdk <- ks::kde(bsd)`
 
@@ -53,9 +53,41 @@ Draw body sizes from this probability distribution.
 
 #### Multimodal
 
+Decide how many modes to have.
+`nmodes <- sample(c(2,3,4), size = 1)
 
+Choose some mode vals. These will be means for normal distributions. 
+`mode_vals <- runif(n = nmodes, min = min_size, max = max_size)`
+
+If the minimum gap between the mode vals is too small (arbitrarily set at .5, when sizes are on a log scale - but this is a **tunable parameter**), redraw until you get a spaced-enough vector.
+
+Choose standard deviations for the normal distributions. The constraints on the sd coefficients are another **tunable parameter**. 
+
+`sd_coeff <- runif(n = nmodes, min = 0.1, max = 1)` 
+
+Construct a probability distribution as the combination of normal distributions centered on the modes with sd_coeffs. 
+
+```
+mode_p <- data.frame(
+    val = seq(0, 5 * max(modevals), by = .1)
+  )
+  
+  for(i in 1:nmodes) {
+    mode_p[, i + 1] <- dnorm(mode_p$val, mean = modevals[i], sd = sd_coeff[i])
+  }
+  
+  mode_p$sum <- rowSums(mode_p[ , 2:(nmodes + 1)])
+  
+  mode_p$sum <- mode_p$sum / sum(mode_p$sum)
+```
+
+Draw body sizes from this probability distribution.
+
+`body_sizes <- sample(mode_p$val, size = S, replace = T, prob = mode_p$sum`
 
 ### Sims
+
+Replicate the above draws many times. 
 
 ### Identifying discontinuities
 
