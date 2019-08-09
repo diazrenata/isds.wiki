@@ -91,5 +91,11 @@ Replicate the above draws many times.
 
 ### Identifying discontinuities
 
+We could use the gap size method from Allen 1999, but I find that very confusing.
+
+Another approach would be to use `kmeans` to cluster the `body_sizes` vector, and see if the number of clusters or the within-cluster sum of squares / total sum of squares is smaller for the multimodal sims. 
+
+Or, I could manually put together a clustering algorithm that tries to classify the `body_sizes` vector and computes the fit of the classification, to see if multimodal distributions are better-fit by clusters than unimodal/uniform distributions. This might converge to the `kmeans` approach. 
+
 
 *RMD is unsure if this is a strictly correct use of "latent"
