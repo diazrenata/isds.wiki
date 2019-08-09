@@ -20,11 +20,36 @@ My concern is that the sample size for the BSD is so small that 1) discontinuiti
 
 `mode_sd_coeffs` is the vector of standard deviations for normal distributions centered on the `mode_vals`
 
+`body_sizes` is the vector of mean body sizes
+
 ### Underlying probabilities
 
+#### Completely uniform
+No need to construct a latent distribution. 
+
+`body_sizes <- runif(n = S, min = min_size, max = max_size)`
+
+#### Unimodal
+This is based on Allen et al (1999). 
+
+Make a unimodal kernel `bsdk` based on the empirical vector.
+
+`bsdk <- ks::kde(bsd)`
+
+Use that to make a vector of probabilities for the whole spectrum.
+
+`bsdkp <- data.frame(eval = bsdk$eval.points, estimate = bsdk$estimate)`
+
+`bsdkp <- bsdkp %>% filter(eval > 0) %>% mutate(stdp = estimate/sum(estimate))`
+
+Draw body sizes from this probability distribution. 
+
+`body_sizes <- sample(bsdkp$eval, size = S, replace = T, prob = bsdkp$stdp)`
 
 
-1. Completely uniform: `runif(n = 
+
+#### Multimodal
+
 
 
 ### Sims
@@ -32,4 +57,4 @@ My concern is that the sample size for the BSD is so small that 1) discontinuiti
 ### Identifying discontinuities
 
 
-* RMD is unsure if this is a strictly correct use of "latent"
+*RMD is unsure if this is a strictly correct use of "latent"
