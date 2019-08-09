@@ -54,7 +54,7 @@ Draw body sizes from this probability distribution.
 #### Multimodal
 
 Decide how many modes to have.
-`nmodes <- sample(c(2,3,4), size = 1)
+`nmodes <- sample(c(2,3,4), size = 1)`
 
 Choose some mode vals. These will be means for normal distributions. 
 `mode_vals <- runif(n = nmodes, min = min_size, max = max_size)`
