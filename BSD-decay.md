@@ -97,5 +97,10 @@ Another approach would be to use `kmeans` to cluster the `body_sizes` vector, an
 
 Or, I could manually put together a clustering algorithm that tries to classify the `body_sizes` vector and computes the fit of the classification, to see if multimodal distributions are better-fit by clusters than unimodal/uniform distributions. This might converge to the `kmeans` approach. 
 
+## Question marks
 
-*RMD is unsure if this is a strictly correct use of "latent"
+I'm not sure if this is a strictly correct use of "latent".
+
+Log-scale or raw scale data? 
+
+Kmeans selection criteria
