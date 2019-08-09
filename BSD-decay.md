@@ -4,6 +4,9 @@ The species-body-size distribution (BSD) is a pretty small sample (perhaps 7-25)
 
 My concern is that the sample size for the BSD is so small that 1) discontinuities are likely to emerge based on sampling error regardless of the underlying distribution and 2) it will be extremely difficult to reliably discern between sims drawn from uniform and multimodal source distributions based on the BSD alone.
 
+We can use sims to determine whether it is possible to use the BSD to diagnose characteristics of the source distribution for S ~ 7-25. More specifically, we can gauge how sharply multimodal a source distribution needs to be for multimodality to come through reliably in the BSD (if this is even possible). 
+
+
 ## Methods
 
 ### Variables
