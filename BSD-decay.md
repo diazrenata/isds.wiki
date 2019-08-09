@@ -1,0 +1,35 @@
+## Background
+
+The species-body-size distribution (BSD) is a pretty small sample (perhaps 7-25) which may be drawn from a uniform or some latent* probability distribution. TDH and ESS both posit that the underlying distribution for the BSD is multimodal, and analyses looking at those models based on the BSD are looking for discontinuities that would signal a multimodal source distribution. 
+
+My concern is that the sample size for the BSD is so small that 1) discontinuities are likely to emerge based on sampling error regardless of the underlying distribution and 2) it will be extremely difficult to reliably discern between sims drawn from uniform and multimodal source distributions based on the BSD alone.
+
+## Methods
+
+### Variables
+
+`N` is the number of individuals
+
+`S` is the number of species
+
+`min_size` is the minimum body size plausible (no ant-sized rats)
+
+`max_size` is the maximum body size plausible (no dog-sized rats)
+
+`mode_vals` is the vector of the modes of the **latent body-size probability distribution**
+
+`mode_sd_coeffs` is the vector of standard deviations for normal distributions centered on the `mode_vals`
+
+### Underlying probabilities
+
+
+
+1. Completely uniform: `runif(n = 
+
+
+### Sims
+
+### Identifying discontinuities
+
+
+* RMD is unsure if this is a strictly correct use of "latent"
