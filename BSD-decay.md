@@ -9,6 +9,14 @@ We can use sims to determine whether it is possible to use the BSD to diagnose c
 
 ## Methods
 
+### Log-scale versus untransformed data
+
+Allen et al used log-scale data, and that seems to be the norm. If we use log-scale throughout the sampling process, we build in a negative scaling relationship between body size and abundance, and a positive scaling relationship between body size and the distance between modes (if applicable). Normal distributions and standard deviations similarly become tricky to think about. 
+
+I think if we work in a log space, we have to accept that we are treating the log-ed values as the variable of interest and not as a transformation out of convenience. 
+
+It's a garden of forking paths to work in raw and log space simultaneously. As of ~ August 9, I am working in log space. It may be useful to run more developed analyses on both log and raw data to see what happens. 
+
 ### Variables
 
 `N` is the number of individuals
@@ -108,7 +116,7 @@ So there might be a way, but it's not the simplest way.
 Right now I am:
 
 1. For a focal BSD, run one-dimensional/univariate kmeans clustering with `c(2:4)` centers. 
-2. Generate a comparison BSD with the same number of points and the same range as the focal BSD, but with points spaced exactly evenly. `even_bsd <- seq(min(focal_bsd), max(focal_bsd), length.out = length(focal_bsd))` 
+2. Generate a comparison BSD with the same number of points and the same range as the focal BSD, but with points spaced exactly evenly. `even_bsd <- seq(min(focal_bsd), max(focal_bsd), length.out = length(focal_bsd))` Run kmeans with the same suite of cluster centers. 
 3. Selecting the "best" number of clusters by finding the point that would correspond to the elbow on a scree plot. Currently this is looking for the highest number of clusters before the _slope of the variance explained plot between two numbers of clusters_ becomes 1/2 of what it was in the previous step. This step is a little fuzzy and the code still seems to be buggy. Alternatively, one can choose the number of Gaussians identified in a GMM. In that scenario I am still a little unsure whether to choose the absolute number of component Gaussians or the number of peaks in the composite PDF. 
 4. Evaluating how much of the total variation in the focal vector is captured via clustering; i.e. `[total between-cluster sum of squares] / [total sum of squares]`. 
 5. Compare this to how much of the total variation in the _even_ vector is captured via a kmeans clustering with the same number of clusters. This is necessary because clustering will _always_ reduce the variation, even on a perfectly evenly-spaced vector. For example, clustering an evenly-spaced vector into two clusters will split the vector into ~ its 25th and 75th percentiles, and the between-cluster variation will be based on the difference between the 25th and 75th percentiles instead of the full range. So the question is, how much _more_ well-described-by-clustering is the focal vector compared to an even vector. 
