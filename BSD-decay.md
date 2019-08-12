@@ -69,7 +69,7 @@ Choose some mode vals. These will be means for normal distributions.
 
 If the minimum gap between the mode vals is too small (arbitrarily set at .5, when sizes are on a log scale - but this is a **tunable parameter**), redraw until you get a spaced-enough vector.
 
-Choose standard deviations for the normal distributions. The constraints on the sd coefficients are another **tunable parameter**. 
+Choose standard deviations for the normal distributions. The sd coefficients are another **tunable parameter**. 
 
 `sd_coeff <- runif(n = nmodes, min = 0.1, max = 1)` _Note 8/12/19: Although there might be some benefit to assigning the standard deviations with some randomness (i.e. `runif()`), I think this adds unnecessary complexity at this stage. Opting to fix the standard deviation coefficient and explore the effects of varying it in different sims._
 
@@ -88,6 +88,8 @@ mode_p <- data.frame(
   
   mode_p$sum <- mode_p$sum / sum(mode_p$sum)
 ```
+
+__Note 8/12/19: The above process does not guarantee that this __probability distribution__ will be multimodal. **RMD:** either reject & redraw or add a warning if the probability distribution is not multimodal.__
 
 Draw body sizes from this probability distribution.
 
