@@ -125,6 +125,8 @@ Right now I am:
 6. Compare this difference among BSDs generated according to various sampling schemes. 
 
 
-## Question marks
+## Question marks & loose strings
 
 I'm not sure if this is a strictly correct use of "latent".
+
+I'm currently developing this just to see if smammal BSDs are informative. I am also tempted to run the developed analysis using S, N, and ranges more in line with past TDH papers. Just to see what the statistical power really is in those scenarios........
