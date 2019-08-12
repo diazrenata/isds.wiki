@@ -89,7 +89,7 @@ mode_p <- data.frame(
   mode_p$sum <- mode_p$sum / sum(mode_p$sum)
 ```
 
-__Note 8/12/19: The above process does not guarantee that this __probability distribution__ will be multimodal. **RMD:** either reject & redraw or add a warning if the probability distribution is not multimodal.__
+_Note 8/12/19: The above process does not guarantee that this _probability distribution_ will be multimodal. **RMD:** either reject & redraw or add a warning if the probability distribution is not multimodal._
 
 Draw body sizes from this probability distribution.
 
