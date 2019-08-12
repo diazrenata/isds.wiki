@@ -128,5 +128,3 @@ Right now I am:
 ## Question marks
 
 I'm not sure if this is a strictly correct use of "latent".
-
-Kmeans selection criteria
