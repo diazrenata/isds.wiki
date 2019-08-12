@@ -65,7 +65,7 @@ For randomness, I have been using `runif(n = n_species, min = min(real_body_size
 For clumps, I propose:
 1. Pick a number of modes (probably 2-4)
 2. Generate mode values at random and discard draws where the modes are "too close" together. 
-3. Assign standard deviations to the modes. _Note 8/12/19: Although there might be some benefit to assigning the standard deviations with some randomness (i.e. `runif()`), I think this adds unnecessary complexity at this stage. Opting to fix the standard deviation coefficient and explore the effects of varying it in different sims._
+3. Assign standard deviations to the modes. 
 4. Combine into a mixed distribution that is a sequence of normals with means and sds for each mode.
 5. Sample species mean sizes for `S` species from the probability distribution form of 4. 
 
