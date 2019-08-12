@@ -63,7 +63,7 @@ If the minimum gap between the mode vals is too small (arbitrarily set at .5, wh
 
 Choose standard deviations for the normal distributions. The constraints on the sd coefficients are another **tunable parameter**. 
 
-`sd_coeff <- runif(n = nmodes, min = 0.1, max = 1)` 
+`sd_coeff <- runif(n = nmodes, min = 0.1, max = 1)` _Note 8/12/19: Although there might be some benefit to assigning the standard deviations with some randomness (i.e. `runif()`), I think this adds unnecessary complexity at this stage. Opting to fix the standard deviation coefficient and explore the effects of varying it in different sims._
 
 Construct a probability distribution as the combination of normal distributions centered on the modes with sd_coeffs. 
 
@@ -91,11 +91,14 @@ Replicate the above draws many times.
 
 ### Identifying discontinuities
 
-We could use the gap size method from Allen 1999, but I find that very confusing.
+We could use the gap size method from Allen et al 1999, but I find that very confusing. Allen et al describe computing the gap sizes and comparing them to a uniform/continuous distribution, but I find that hard to interpret for a few reasons: 
 
-Another approach would be to use `kmeans` to cluster the `body_sizes` vector, and see if the number of clusters or the within-cluster sum of squares / total sum of squares is smaller for the multimodal sims. 
+- I think the individual gap sizes (i.e. species 1 - species 2) are conditional on the entire BSD, because there is at least a loose constraint on the total length of the spectrum. So it doesn't make sense to compare *all* the gap values to each other in a pool.
+- If the data are log scale - which, in Allen et al, they are - I have concerns about taking the gaps out of order. 
+- You can't compare mean or standard deviation gap sizes because what we really care about is the aggregation. A strongly clumpy vector will have many small gap values and a few big ones, so the mean will be in the middle! But the sd might be high or low depending on the number of intra-clump distances vs. the number of inter-clump distances.
+- In fact we are looking for strongly bimodal/multimodal gap sizes. But this is the same problem we are already dealing with! Plus a constraint. 
 
-Or, I could manually put together a clustering algorithm that tries to classify the `body_sizes` vector and computes the fit of the classification, to see if multimodal distributions are better-fit by clusters than unimodal/uniform distributions. This might converge to the `kmeans` approach. 
+So there might be a way, but it's not the simplest way. 
 
 ## Question marks
 
