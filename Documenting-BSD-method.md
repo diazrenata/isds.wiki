@@ -19,7 +19,7 @@ We therefore need to use null models and simulations to contextualize our result
 
 Fit a Gaussian with one mode, selected using BIC.
 
-Evaluate the probability distribution of that Gaussian from 0 to 2*(max(mean_size)) in .1 unit increments.
+Evaluate the probability distribution of that Gaussian at values from 0 to 2*(max(mean_size)) in .1 unit increments.
 
 Scale the probability densities so they sum to 1.
 
