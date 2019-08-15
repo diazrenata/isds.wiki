@@ -10,6 +10,10 @@ We therefore need to use null models and simulations to contextualize our result
 
 ## Methods
 
+### Log vs linear scale
+
+Because rodent communities span a relatively small size range (compared to 'microbes to monsters' distributions), and because log transforming body size distribution introduces some inaccuracies, I have opted to work in non-transformed space. Note that quantities of interest - minimum gaps between modes, standard deviations - are set up to scale positively with size. 
+
 ### Sampling schemes
 
 #### Uniform
@@ -27,3 +31,17 @@ Scale the probability densities so they sum to 1.
 
 #### Multimodal
 
+There are two tunable parameters in the generative process for the multimodal distribution: the *minimum gap between two modes relative to the values of the modes* and the *standard deviation of the mode relative to the value of the mode*. Smaller values for the gap size will make it easier for modes to blend, while smaller values for the mode standard deviation will make the modes more distinct. 
+
+The current sampling scheme:
+
+- Pick a number of modes
+- The number of modes, the empirical size range, and the gap difference coefficient  determine the maximum *minimum* mode value that leaves room for the remaining modes at the requisite spacing and below the maximum body size. Draw a minimum value from the range `min(empirical_means) : max_possible_minimum`. Recursively draw the remaining modes from the shrinking window of possible sizes.
+- Assign standard deviations to the modes; these scale with the mode value but the scaling coefficient does not vary among modes.
+- The multimodal probability distribution is the combination of normal distributions centered on the modes with the corresponding standard deviation, evaluated at `(seq(0, 2*(max_mean_size), by = .1)` and scaled so the total distribution sums to 1. 
+
+We will explore combinations of standard deviations and minimum gap sizes, as follows, to show how narrowly multimodal a distribution must be to have modes come through in sampled BSDs. 
+
+`coeffs = c(0.05, seq(0.1, 0.7, by = .1))`
+
+`gaps_coeffs = c(1.5, 2, 2.5)`
