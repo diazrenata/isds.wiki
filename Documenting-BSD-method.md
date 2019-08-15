@@ -36,7 +36,7 @@ There are two tunable parameters in the generative process for the multimodal di
 The current sampling scheme:
 
 - Pick a number of modes
-- The number of modes, the empirical size range, and the gap difference coefficient  determine the maximum *minimum* mode value that leaves room for the remaining modes at the requisite spacing and below the maximum body size. Draw a minimum value from the range `min(empirical_means) : max_possible_minimum`. Recursively draw the remaining modes from the shrinking window of possible sizes.
+- The number of modes, the empirical size range, and the gap difference coefficient  determine the maximum *minimum* mode value that leaves room for the remaining modes at the requisite spacing and below the maximum body size. Draw a minimum value from the range `min(empirical_means) : max_possible_minimum`. Recursively draw the remaining modes from the shrinking window of possible sizes. (This is just a faster way than running `runif(nspp, min = min_size, max = max_size)` and discarding draws with values that are too close together).
 - Assign standard deviations to the modes; these scale with the mode value but the scaling coefficient does not vary among modes.
 - The multimodal probability distribution is the combination of normal distributions centered on the modes with the corresponding standard deviation, evaluated at `(seq(0, 2*(max_mean_size), by = .1)` and scaled so the total distribution sums to 1. 
 
